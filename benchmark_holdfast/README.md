@@ -8,6 +8,21 @@ This folder is self-contained. It installs as the Python package `holdfast` and 
   <img src="docs/media/hold_inside.jpg" width="80%" alt="The robot places a hard case in a top grip on the floor of the A320 aft hold">
 </p>
 
+<table>
+  <tr>
+    <td width="25%"><img src="docs/media/robot_in_hold.jpg" alt="The mobile manipulator in the A320 aft hold"></td>
+    <td width="25%"><img src="docs/media/top_grip_close.jpg" alt="The vacuum gripper holds a hard case in a top grip"></td>
+    <td width="25%"><img src="docs/media/hold_cutaway.jpg" alt="Cutaway view of a partly loaded hold"></td>
+    <td width="25%"><img src="docs/media/bag_library.jpg" alt="Bag kinds of the benchmark"></td>
+  </tr>
+  <tr align="center">
+    <td><sub>The robot in the hold</sub></td>
+    <td><sub>A top grip on a hard case</sub></td>
+    <td><sub>A partly loaded hold</sub></td>
+    <td><sub>Bag kinds</sub></td>
+  </tr>
+</table>
+
 ## Contents
 
 - **Four aft bulk holds**, built from airport planning documents, with a held-out test hold:

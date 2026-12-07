@@ -12,12 +12,19 @@ paper/experiments/). A figure whose result files are missing is skipped
 with a message.
 
 Figures:
+  fig2_holds             Fig. 2: cross-sections of the A320 (also A321neo),
+                         737-800 and A220-300 aft holds, from the installed
+                         holdfast package.
   fig2_payload_limits    Fig. 2 (a) to (c): the payload chart of the arm, the
                          heaviest bag of a side and a top grip against the half
                          depth of the bag at the grip, and the masses of 4000
                          bags of the training split by grip. Computed with the
                          installed holdfast package, no result files needed.
                          The JSON is fig2_payload_limits_numbers.json.
+  fig4_telemetry         Fig. 4: peak joint torque over its limit and the
+                         clearance of the arm and the held bag to the ceiling
+                         during one executed HALO cycle (cycle_telemetry). The
+                         JSON is fig4_telemetry_numbers.json.
   fig5_final_comparison  Fig. 5: capacity of the 12 planners in the four holds.
   fig7b_feasibility      Fig. 7b: feasible candidate slots at levels 1 to 3 for
                          HALO and deepest-bottom-left fill at three stages of a
@@ -49,6 +56,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import sys
 import textwrap
 import tomllib
@@ -211,13 +219,20 @@ def grid(ax, axis="both"):
     ax.set_axisbelow(True)
 
 
-def save(fig, name: str, out: Path, meta: dict, json_name: str | None = None) -> dict:
-    """Write the PDF, the PNG preview and the JSON file of a figure."""
+def save(fig, name: str, out: Path, meta: dict, json_name: str | None = None, pad: float | None = None) -> dict:
+    """Write the PDF, the PNG preview and the JSON file of a figure.
+
+    With pad (inches), the page is cut to the drawn content plus pad on each side.
+    """
     out.mkdir(parents=True, exist_ok=True)
     w, h = fig.get_size_inches()
+    kw = {} if pad is None else dict(bbox_inches="tight", pad_inches=pad)
     pdf, png = out / f"{name}.pdf", out / f"{name}.png"
-    fig.savefig(pdf, metadata={"CreationDate": None, "ModDate": None})
-    fig.savefig(png, dpi=300)
+    fig.savefig(pdf, metadata={"CreationDate": None, "ModDate": None}, **kw)
+    fig.savefig(png, dpi=300, **kw)
+    if pad is not None:  # the page size of the PDF, in points
+        box = re.search(rb"/MediaBox \[ *0 0 ([\d.]+) ([\d.]+) *\]", pdf.read_bytes())
+        w, h = float(box[1]) / 72, float(box[2]) / 72
     plt.close(fig)
     meta = dict(
         figure=name,
@@ -258,6 +273,68 @@ def holds_in(keys, order=None) -> list[str]:
 
 
 # ---------------------------------------------------------------------- Fig. 2
+def fig2_holds(res: Path, out: Path) -> dict:
+    """Cross-sections of the aft holds, from the installed holdfast package."""
+    import importlib.util
+
+    if importlib.util.find_spec("holdfast") is None:
+        raise MissingData("the installed holdfast package (pip install -e benchmark_holdfast)")
+    from holdfast.hold.specs import HOLDS as SPECS
+
+    # (hold, label, line style, color); the A321neo aft hold has the cross-section of the A320 one
+    lines = [
+        ("a320_aft", "A320, A321neo", "-", HALO),
+        ("b737_aft", "737-800", "--", ORANGE),
+        ("a220_aft", "A220-300", ":", GREEN),
+    ]
+    # the settings of this figure that differ from setup_style
+    rc = {
+        "font.size": 7,
+        "axes.labelsize": 7,
+        "xtick.labelsize": 6.5,
+        "ytick.labelsize": 6.5,
+        "legend.fontsize": 6.5,
+        "axes.edgecolor": "black",
+        "xtick.major.width": 0.8,
+        "ytick.major.width": 0.8,
+        "xtick.major.size": 3.5,
+        "ytick.major.size": 3.5,
+    }
+    values = {}
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=(mm(66), mm(35.2)))
+        for h, lab, ls, colr in lines:
+            spec = SPECS[h]
+            p = np.asarray(spec.polygon, float)
+            p = np.vstack([p, p[:1]])
+            ax.plot(p[:, 0], p[:, 1], ls, color=colr, lw=1.4, label=f"{lab}\n{spec.height:.2f} m high")
+            values[h] = dict(label=lab, height_m=spec.height, polygon_yz_m=p[:-1].tolist())
+        ax.set_aspect("equal")
+        ax.set_xlabel("Lateral position (m)")
+        ax.set_ylabel("Height (m)")
+        ax.set_xlim(-1.7, 1.7)
+        ax.set_ylim(-0.05, 1.32)
+        ax.set_yticks([0, 0.5, 1.0])
+        ax.set_xticks([-1.5, -1, -0.5, 0, 0.5, 1, 1.5])
+        ax.legend(
+            loc="center left",
+            bbox_to_anchor=(1.02, 0.5),
+            frameon=False,
+            ncol=1,
+            handlelength=2.2,
+            borderaxespad=0.1,
+            labelspacing=0.6,
+        )
+        meta = dict(
+            what="Fig. 2: cross-sections of the aft holds (y lateral, z height above the floor), closed "
+            "polygons of holdfast.hold.specs. The A321neo aft hold has the A320 cross-section.",
+            colors={lab: colr for _, lab, _, colr in lines},
+            sources=["installed holdfast package, holdfast.hold.specs.HOLDS"],
+            values=values,
+        )
+        return save(fig, "fig2_holds", out, meta, pad=0.02)
+
+
 def fig2_payload_limits(res: Path, out: Path) -> dict:
     """Fig. 2 (a) to (c), computed from the installed holdfast package."""
     import importlib.util
@@ -394,6 +471,152 @@ def fig2_payload_limits(res: Path, out: Path) -> dict:
         **nums,
     )
     return save(fig, "fig2_payload_limits", out, meta, json_name="fig2_payload_limits_numbers.json")
+
+
+# ---------------------------------------------------------------------- Fig. 4
+# cycle time (s) of the moments shown in the rendered panels (a) to (d) of Fig. 4
+FIG4_MOMENTS = {"a": 16.678, "b": 25.324, "c": 34.324, "d": 48.2}
+
+
+def interval(t: np.ndarray, mask: np.ndarray) -> list[float]:
+    """First and last time of the one contiguous run where mask is true."""
+    idx = np.flatnonzero(mask)
+    if not len(idx) or not (np.diff(idx) == 1).all():
+        raise ValueError("expected one contiguous interval")
+    return [float(t[idx[0]]), float(t[idx[-1]])]
+
+
+def fig4_telemetry(res: Path, out: Path) -> dict:
+    """Peak joint torque and ceiling clearance during one executed HALO cycle."""
+    base = res / "cycle_telemetry"
+    path, spath = base / "telemetry_cycle.csv", base / "telemetry_summary.json"
+    rows = read_csv(path)
+    if not spath.exists():
+        raise MissingData(spath)
+    js = json.loads(spath.read_text(encoding="utf-8"))
+    col = {k: np.array([num(r[k]) for r in rows]) for k in rows[0] if k != "arm_closest_geom"}
+    t = col["t"]
+    held, carried = col["held"] == 1, col["full_weight_carried"] == 1
+    c0, c1 = interval(t, carried)
+    h0, h1 = interval(t, held)
+
+    def first_min(x, mask):
+        return int(np.argmin(np.where(mask & ~np.isnan(x), x, np.inf)))
+
+    tq = col["torque_ratio_max"]
+    i_tq = int(np.argmax(tq))
+    i_arm = first_min(col["arm_ceiling_clearance"], np.ones(len(t), bool))
+    i_bag = first_min(col["bag_ceiling_clearance"], held)
+    i_pm = first_min(col["pull_margin"], carried)
+    i_slip = int(np.nanargmax(col["slip_m"]))
+    nums = {
+        "load": js["load"],
+        "bag": js["bag"],
+        "bag_kind": js["kind"],
+        "bag_mass_kg": js["mass_kg"],
+        "samples": len(t),
+        "sample_step_s": float(np.median(np.diff(t))),
+        "peak_torque_ratio": float(tq[i_tq]),
+        "peak_torque_time_s": float(t[i_tq]),
+        "peak_torque_joint": int(col["torque_ratio_joint"][i_tq]),
+        "samples_over_limit": int(np.nansum(col["over_limit"])),
+        "min_arm_ceiling_clearance_m": float(col["arm_ceiling_clearance"][i_arm]),
+        "min_arm_ceiling_clearance_time_s": float(t[i_arm]),
+        "min_bag_ceiling_clearance_while_held_m": float(col["bag_ceiling_clearance"][i_bag]),
+        "min_bag_ceiling_clearance_while_held_time_s": float(t[i_bag]),
+        "max_slip_m": float(col["slip_m"][i_slip]),
+        "max_slip_time_s": float(t[i_slip]),
+        "min_pull_margin_while_carried": float(col["pull_margin"][i_pm]),
+        "min_pull_margin_while_carried_time_s": float(t[i_pm]),
+        "carry_interval_s": [c0, c1],
+        "held_interval_s": [h0, h1],
+    }
+    checks = {
+        "peak_torque_equals_summary": abs(nums["peak_torque_ratio"] - js["torque_ratio_max"]) <= 1e-9,
+        "peak_torque_0_755": abs(nums["peak_torque_ratio"] - 0.755) <= 0.0005,
+        "min_arm_clearance_equals_summary": abs(nums["min_arm_ceiling_clearance_m"] - js["min_arm_ceiling_clearance_m"])
+        <= 1e-9,
+        "min_arm_clearance_66_mm": abs(nums["min_arm_ceiling_clearance_m"] * 1000 - 66) <= 0.5,
+        "min_bag_clearance_held_equals_summary": abs(
+            nums["min_bag_ceiling_clearance_while_held_m"] - js["min_bag_ceiling_clearance_m"]
+        )
+        <= 1e-9,
+        "max_slip_equals_summary": abs(nums["max_slip_m"] - js["max_slip_m"]) <= 1e-9,
+        "min_pull_margin_carried_equals_summary": abs(
+            nums["min_pull_margin_while_carried"] - js["min_pull_margin_carried"]
+        )
+        <= 1e-9,
+    }
+
+    # the settings of this figure that differ from setup_style
+    rc = {
+        "axes.edgecolor": "black",
+        "xtick.major.pad": 2.0,
+        "ytick.major.pad": 2.0,
+        "axes.labelpad": 2.0,
+        "lines.linewidth": 1.0,
+    }
+    with plt.rc_context(rc):
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(mm(160), mm(36)), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.06)
+        for ax in (a1, a2):
+            ax.axvspan(c0, c1, color="0.9", lw=0, zorder=0)
+            for k, tf in FIG4_MOMENTS.items():
+                ax.axvline(tf, color="0.35", lw=0.6, ls=(0, (1, 1.5)), zorder=1)
+                ax.text(
+                    tf,
+                    1.0,
+                    k,
+                    transform=ax.get_xaxis_transform(),
+                    ha="center",
+                    va="bottom",
+                    fontsize=7,
+                    fontweight="bold",
+                    clip_on=False,
+                )
+            ax.set_xlim(0, t[-1])
+            ax.set_xlabel("Time (s)")
+            ax.xaxis.set_major_locator(plt.MultipleLocator(10))
+
+        a1.plot(t, tq, color=HALO, lw=1.0, zorder=3)
+        a1.axhline(1.0, color="0.25", lw=0.7, ls=(0, (4, 2)), zorder=2)
+        a1.text(t[-1] * 0.99, 1.0 - 0.03, "limit", ha="right", va="top", fontsize=7)
+        a1.text((c0 + c1) / 2, 1.0 - 0.03, "bag carried", ha="center", va="top", fontsize=7)
+        pk_t, pk = nums["peak_torque_time_s"], nums["peak_torque_ratio"]
+        a1.plot(pk_t, pk, "o", ms=3.4, mfc="white", mec=HALO, mew=0.8, zorder=4)
+        a1.annotate(
+            f"{pk:.2f}", (pk_t, pk), xytext=(-4, 3), textcoords="offset points", ha="right", va="bottom", fontsize=7
+        )
+        a1.set_ylim(0, 1.1)
+        a1.yaxis.set_major_locator(plt.MultipleLocator(0.25))
+        a1.set_ylabel("Peak joint torque / limit")
+
+        arm_mm = col["arm_ceiling_clearance"] * 1000
+        bag_mm = np.where(held, col["bag_ceiling_clearance"] * 1000, np.nan)  # only while held
+        a2.plot(t, arm_mm, color=HALO, lw=1.0, ls="-", zorder=3)
+        a2.plot(t, bag_mm, color=ORANGE, lw=1.0, ls=(0, (4, 1.6)), zorder=3)
+        am_t, am = nums["min_arm_ceiling_clearance_time_s"], nums["min_arm_ceiling_clearance_m"] * 1000
+        a2.plot(am_t, am, "o", ms=3.4, mfc="white", mec=HALO, mew=0.8, zorder=4)
+        a2.annotate(
+            f"{am:.0f} mm", (am_t, am), xytext=(0, 4), textcoords="offset points", ha="center", va="bottom", fontsize=7
+        )
+        a2.set_ylim(0, 800)
+        a2.yaxis.set_major_locator(plt.MultipleLocator(200))
+        a2.set_ylabel("Clearance to ceiling (mm)")
+        a2.text(40.5, 115, "arm", ha="left", va="bottom", fontsize=7)
+        a2.text(35.2, 440, "held bag", ha="left", va="center", fontsize=7)
+        meta = dict(
+            what="Fig. 4: telemetry of one executed HALO cycle (A320 aft, stream 100, bag 16). Left: the largest "
+            "ratio of joint torque to its limit over the joints. Right: clearance of the arm and of the held "
+            "bag to the ceiling. Gray band: the bag is carried with its full weight. Dotted lines: the moments "
+            "of the rendered panels (a) to (d).",
+            colors={"torque, arm": HALO, "held bag": ORANGE, "carried": "gray 0.9", "limit": "gray 0.25"},
+            moments_s=FIG4_MOMENTS,
+            sources=[rel(path), rel(spath)],
+            **nums,
+            checks=checks,
+        )
+        return save(fig, "fig4_telemetry", out, meta, json_name="fig4_telemetry_numbers.json", pad=0.02)
 
 
 # ---------------------------------------------------------------------- Fig. 5
@@ -1136,7 +1359,9 @@ def F2_2_paired_capacity(res: Path, out: Path) -> dict:
 
 # ---------------------------------------------------------------------- main
 FIGURES = {
+    "fig2_holds": fig2_holds,
     "fig2_payload_limits": fig2_payload_limits,
+    "fig4_telemetry": fig4_telemetry,
     "fig5_final_comparison": fig5_final_comparison,
     "fig7b_feasibility": fig7b_feasibility,
     "fig7c_pick_floor": fig7c_pick_floor,

@@ -119,6 +119,8 @@ python paper/reproduce.py tables --check   # Table 3 and Online Resource 2, chec
 python paper/reproduce.py figures          # Figs. 2, 5, 7b, 7c, 7d and 8
 ```
 
+The figures as published in the paper, including the rendered scenes, are in [`paper/figures/`](paper/figures). The video of the paper is a [release file](https://github.com/alamgirakash2000/holdfast/releases/download/v1.0.0/holdfast-video-v1.0.0.mp4).
+
 Runs are deterministic on one machine. On another machine, floating-point differences in the physics change single loads, so the means agree with the paper within the reported intervals rather than exactly. [`paper/README.md`](paper/README.md) gives the details of each experiment, its outputs and how to compare a new run with the paper.
 
 ## Repository structure
@@ -136,7 +138,8 @@ holdfast/
     ├── reproduce.py        one entry point for every experiment, table and figure
     ├── experiments/        the code of each experiment
     ├── analysis/           statistics, tables and figures
-    └── results/            the results reported in the paper, as CSV
+    ├── results/            the results reported in the paper, as CSV
+    └── figures/            the figures of the paper as published
 ```
 
 `benchmark_holdfast/` does not depend on anything outside its folder and can be used on its own. `paper/` uses the benchmark only through the installed `holdfast` package.

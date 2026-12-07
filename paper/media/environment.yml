@@ -1,0 +1,20 @@
+# Render environment of the rendered figures and the video of the paper:
+# Blender as a Python module (bpy), and the libraries that add the overlays,
+# labels and the video encode.
+#
+#   conda env create -f paper/media/environment.yml
+#
+# paper/reproduce.py calls the render stage with `conda run -n holdfast-render`.
+name: holdfast-render
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy=2.5.5
+  - pillow=13.0.0
+  - matplotlib-base=3.11.2
+  - pip
+  - pip:
+      - bpy==5.3.0
+      - imageio==2.38.2
+      - imageio-ffmpeg==0.8.2

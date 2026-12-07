@@ -100,7 +100,7 @@ NO_PROCS = {"cycle_telemetry"}  # run.py of these experiments runs in one proces
 
 TARGETS = {
     "tables": ("Table 3 and the Online Resource 2 tables", "analysis/make_tables.py"),
-    "figures": ("Figs. 2, 5, 7b, 7c, 7d and 8, and the Online Resource figures", "analysis/make_figures.py"),
+    "figures": ("Figs. 2, 4, 5, 7b, 7c, 7d and 8, and the Online Resource figures", "analysis/make_figures.py"),
     "compare": ("a new run against the paper, within the reported intervals", "analysis/compare_with_paper.py"),
     "download-raw": ("the raw outputs of the paper runs into outputs/raw/", "analysis/download_raw_results.py"),
 }

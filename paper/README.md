@@ -46,6 +46,8 @@ python paper/reproduce.py compare --results outputs/final_comparison/results
 
 This prints each difference to the paper next to the reported interval.
 
+The figures as published, including the rendered scenes of Figs. 1, 2, 3, 4, 6 and 7a, are in [`figures/`](figures).
+
 ## Raw outputs of the paper runs
 
 ```bash
