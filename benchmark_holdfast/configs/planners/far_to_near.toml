@@ -1,0 +1,33 @@
+# Far-to-near slot order with the exact arm checks, one visible bag.
+# Settings of the paper runs (frozen record name F2N_EQ).
+
+name = "far_to_near"
+label = "far-to-near"
+kind = "halo"
+frozen_name = "F2N_EQ"
+
+[settings]
+name = "far_to_near"
+K = 0
+L1 = false
+settle = false
+lean = "off"
+lam_la = 0.0
+beam = 3
+branch = 2
+depth = 2
+lost = 10.0
+window = 16
+budget = 48
+budget_l1 = 48
+fallback = true
+mass_grip = false
+lam_hi = 0.0
+z_ref = 0.5
+spread = 0
+headroom = false
+pick_cache = true
+budget_top = 96
+lean_check = false
+lean_rule = false
+heuristic = "FAR2NEAR"

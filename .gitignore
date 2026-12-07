@@ -1,0 +1,29 @@
+# Outputs of the benchmark, the experiments and the analysis scripts
+outputs/
+
+# Assets of the benchmark: downloaded from the release (benchmark_holdfast/scripts/download_assets.py)
+benchmark_holdfast/assets/*
+!benchmark_holdfast/assets/README.md
+*.zip
+
+# Local tool settings
+.claude/
+
+# Python, tool and build caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

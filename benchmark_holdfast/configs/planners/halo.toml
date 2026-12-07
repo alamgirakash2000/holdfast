@@ -1,0 +1,33 @@
+# HALO: capability-aware beam search with mass-aware grips, floor lean poses, exact arm checks and settle checks.
+# Settings of the paper runs (frozen record name M1).
+
+name = "halo"
+label = "HALO"
+kind = "halo"
+frozen_name = "M1"
+
+[settings]
+name = "halo"
+K = 2
+L1 = true
+settle = true
+lean = "floor"
+lam_la = 0.1
+beam = 3
+branch = 2
+depth = 2
+lost = 10.0
+window = 16
+budget = 12
+budget_l1 = 48
+fallback = true
+mass_grip = true
+lam_hi = 2.0
+z_ref = 0.5
+spread = 4
+headroom = false
+pick_cache = true
+budget_top = 96
+lean_check = true
+lean_rule = true
+heuristic = "FAR2NEAR"

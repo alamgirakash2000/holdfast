@@ -1,0 +1,52 @@
+# Variants of the component analysis.
+#
+# Each variant is a reference planner of the benchmark (base, HALO when not
+# given) with some of its settings changed. The settings are those of
+# benchmark_holdfast/configs/planners/<base>.toml. gripper "plate" runs the
+# variant with the small suction plate instead of the baggage gripper.
+# replay = true also saves the replay of the loads (the feasibility analysis
+# and the cycle telemetry use the replays of HALO and deepest-bottom-left fill).
+
+holds = ["a320_aft", "b737_aft"]
+streams = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+
+[variants.halo]
+label = "HALO (3 visible bags, depth 2)"
+replay = true
+
+[variants.halo_no_mass]
+label = "HALO without mass-aware placement"
+settings = { mass_grip = false, lam_hi = 0.0, spread = 0, pick_cache = false, budget_top = 0, lean_check = false, lean_rule = false }
+
+[variants.halo_no_lean]
+label = "HALO without the lean pose"
+settings = { lean = "off" }
+
+[variants.halo_no_lookahead]
+label = "HALO without look-ahead (1 visible bag, no beam search)"
+settings = { K = 0, lam_la = 0.0 }
+
+[variants.halo_no_lookahead_term]
+label = "HALO without the look-ahead term"
+settings = { lam_la = 0.0 }
+
+[variants.halo_w3_d3]
+label = "HALO, 3 visible bags, depth 3"
+settings = { depth = 3 }
+
+[variants.halo_w5_d2]
+label = "HALO, 5 visible bags, depth 2 (information ablation)"
+settings = { K = 4 }
+
+[variants.halo_w5_d3]
+label = "HALO, 5 visible bags, depth 3 (information ablation)"
+settings = { K = 4, depth = 3 }
+
+[variants.halo_plate]
+label = "HALO, small plate gripper"
+gripper = "plate"
+
+[variants.deepest_bottom_left]
+label = "deepest-bottom-left fill (reference)"
+base = "deepest_bottom_left"
+replay = true

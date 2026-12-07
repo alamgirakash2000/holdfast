@@ -1,0 +1,7 @@
+planner,hold,streams,repeats,within_stream_sd,between_stream_sd_of_means,between_stream_sd_component,noise_share_of_variance
+halo,a320_aft,5,5.0,2.57294,4.7316,4.58955,0.23913
+halo,b737_aft,5,5.0,3.84968,2.67058,2.04157,0.78049
+halo,both,10,5.0,3.27414,3.84187,3.5519,0.45938
+deepest_bottom_left,a320_aft,5,5.0,12.30772,6.66423,3.75713,0.91476
+deepest_bottom_left,b737_aft,5,5.0,2.37908,3.00133,2.80642,0.41814
+deepest_bottom_left,both,10,5.0,8.86397,5.16817,3.31602,0.87723

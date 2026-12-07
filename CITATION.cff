@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software and the article below."
+title: "HoldFast: a benchmark for robotic baggage loading in confined aircraft holds"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/alamgirakash2000/holdfast"
+type: software
+authors:
+  - family-names: Hossain
+    given-names: Alamgir
+    affiliation: "University of California, Riverside"
+keywords:
+  - robotic baggage loading
+  - aircraft cargo hold
+  - online bin packing
+  - mobile manipulation
+  - benchmark
+  - MuJoCo
+preferred-citation:
+  type: article
+  title: "Capability-aware planning and benchmarking for robotic baggage loading in confined aircraft holds"
+  authors:
+    - family-names: Hossain
+      given-names: Alamgir
+      affiliation: "University of California, Riverside"
+  status: submitted
+  notes: "Manuscript under review."

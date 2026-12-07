@@ -1,0 +1,12 @@
+# GOPT (Xiong et al. 2024), generalizable online packing transformer trained on HoldFast, with the exact arm checks.
+# Settings of the paper runs (frozen record name GOPT).
+
+name = "gopt"
+label = "GOPT"
+kind = "gopt"
+frozen_name = "GOPT"
+
+[settings]
+K = 2
+model = "assets/checkpoints/gopt.pt"
+model_sha256 = "fcf8df75cb496212033c723b8a5ecc5003d2b1c9e151e9977405ea0b84fe4f24"

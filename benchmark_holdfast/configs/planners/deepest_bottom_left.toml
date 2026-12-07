@@ -1,0 +1,33 @@
+# Deepest-bottom-left slot order with the exact arm checks and the carry headroom rule.
+# Settings of the paper runs (frozen record name DBL_EQ).
+
+name = "deepest_bottom_left"
+label = "deepest-bottom-left fill"
+kind = "halo"
+frozen_name = "DBL_EQ"
+
+[settings]
+name = "deepest_bottom_left"
+K = 2
+L1 = false
+settle = false
+lean = "off"
+lam_la = 0.0
+beam = 3
+branch = 2
+depth = 2
+lost = 10.0
+window = 16
+budget = 48
+budget_l1 = 48
+fallback = true
+mass_grip = false
+lam_hi = 0.0
+z_ref = 0.5
+spread = 0
+headroom = true
+pick_cache = true
+budget_top = 96
+lean_check = false
+lean_rule = false
+heuristic = "DBL"

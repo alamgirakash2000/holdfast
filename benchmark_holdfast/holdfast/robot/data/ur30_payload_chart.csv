@@ -1,0 +1,13 @@
+# UR30 rated payload against center of gravity offset from the tool flange.
+# Source: Universal Robots, UR30 User Manual (SW 5.26, 718-786-00), section 9.1 Maximum Payload, figure on page 99.
+# Digitized from a 400 dpi render of the figure, with the axes calibrated on the gridlines. Read error about 0.1 kg.
+# full_kg: full performance curve, any tool orientation, offset in any direction.
+# expanded_kg: expanded payload curve, only with the tool pointing down and the offset measured in the horizontal plane.
+offset_m,full_kg,expanded_kg
+0.000,30.0,35.0
+0.100,30.0,35.0
+0.200,25.0,25.0
+0.300,20.0,20.0
+0.400,16.1,16.1
+0.600,12.1,12.1
+0.800,10.0,10.0

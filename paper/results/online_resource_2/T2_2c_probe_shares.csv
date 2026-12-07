@@ -1,0 +1,6 @@
+probe,probe_code,states,HALO_L1,HALO_L2,HALO_L3,DBL_L1,DBL_L2,DBL_L3
+"Hard shell small, 10.9 kg",light_hard,20,1.0,1.0,0.2,1.0,1.0,0.6
+"Hard shell medium, 17.0 kg",medium_hard,20,1.0,1.0,0.15,1.0,1.0,0.55
+"Hard shell large, 20.8 kg",heavy_hard,20,1.0,0.95,0.05,1.0,0.85,0.2
+"Duffel, 15.3 kg",duffel,20,1.0,0.95,0.1,1.0,0.85,0.1
+"Carton, 16.9 kg",carton,20,1.0,1.0,0.1,1.0,0.95,0.2

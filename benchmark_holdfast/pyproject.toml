@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holdfast"
+version = "1.0.0"
+description = "HoldFast: a physics benchmark for robotic baggage loading in confined aircraft holds"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Alamgir Hossain" }]
+requires-python = ">=3.11"
+keywords = ["robotics", "bin packing", "baggage loading", "MuJoCo", "benchmark"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# exact versions of the environment that produced the paper runs
+dependencies = [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "mujoco==4.0.1",
+    "trimesh==5.2.2",
+    "pillow==13.0.0",
+    "torch==2.14.1",
+]
+
+[project.optional-dependencies]
+train = ["matplotlib==3.11.2"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[project.urls]
+Repository = "https://github.com/alamgirakash2000/holdfast"
+
+[tool.setuptools.packages.find]
+include = ["holdfast*"]
+
+[tool.setuptools.package-data]
+"holdfast.robot" = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: runs longer than about 30 s (deselect with -m \"not slow\")",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["outputs", "assets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E402", "E731", "E741"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["holdfast"]

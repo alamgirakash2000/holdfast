@@ -1,0 +1,10 @@
+# TSAW (Jiao et al. 2024), a two-stage priority rule, with the exact arm checks.
+# Settings of the paper runs (frozen record name TSAW).
+
+name = "tsaw"
+label = "TSAW"
+kind = "tsaw"
+frozen_name = "TSAW"
+
+[settings]
+K = 2

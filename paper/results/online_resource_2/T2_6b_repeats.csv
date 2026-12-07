@@ -1,0 +1,21 @@
+hold,method,method_code,stream,repeat_1,repeat_2,repeat_3,repeat_4,repeat_5,mean,sd
+A320,HALO,halo,100,40,30,38,31,41,36.0,5.1478150704935
+A320,HALO,halo,101,46,46,49,46,47,46.8,1.3038404810405297
+A320,HALO,halo,102,42,42,42,43,42,42.2,0.4472135954999579
+A320,HALO,halo,103,45,45,45,45,45,45.0,0.0
+A320,HALO,halo,104,39,34,36,38,39,37.2,2.16794833886788
+A320,deepest-bottom-left fill,deepest_bottom_left,100,39,0,39,38,38,30.8,17.22498185775532
+A320,deepest-bottom-left fill,deepest_bottom_left,101,43,19,19,19,51,30.2,15.594870951694341
+A320,deepest-bottom-left fill,deepest_bottom_left,102,42,39,37,35,39,38.4,2.6076809620810595
+A320,deepest-bottom-left fill,deepest_bottom_left,103,36,37,44,38,35,38.0,3.5355339059327378
+A320,deepest-bottom-left fill,deepest_bottom_left,104,12,40,35,12,12,22.2,14.078352176302452
+737,HALO,halo,100,49,50,49,44,49,48.2,2.3874672772626644
+737,HALO,halo,101,51,58,59,51,51,54.0,4.123105625617661
+737,HALO,halo,102,51,59,49,49,58,53.2,4.919349550499538
+737,HALO,halo,103,48,50,49,49,49,49.0,0.7071067811865476
+737,HALO,halo,104,56,51,44,44,51,49.2,5.167204273105526
+737,deepest-bottom-left fill,deepest_bottom_left,100,42,44,47,46,44,44.6,1.9493588689617927
+737,deepest-bottom-left fill,deepest_bottom_left,101,51,52,48,53,50,50.8,1.9235384061671343
+737,deepest-bottom-left fill,deepest_bottom_left,102,49,43,43,49,43,45.4,3.2863353450309964
+737,deepest-bottom-left fill,deepest_bottom_left,103,48,49,49,50,49,49.0,0.7071067811865476
+737,deepest-bottom-left fill,deepest_bottom_left,104,56,49,52,49,49,51.0,3.082207001484488

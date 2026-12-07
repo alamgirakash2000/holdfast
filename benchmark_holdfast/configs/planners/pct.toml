@@ -1,0 +1,12 @@
+# PCT (Zhao et al.), packing configuration tree policy trained on HoldFast, with the exact arm checks.
+# Settings of the paper runs (frozen record name PCT).
+
+name = "pct"
+label = "PCT"
+kind = "pct"
+frozen_name = "PCT"
+
+[settings]
+K = 2
+model = "assets/checkpoints/pct.pt"
+model_sha256 = "18d6939e445e9f096743e4d167a5d0abdeb43c4c412951a98e87cacf797d88cd"

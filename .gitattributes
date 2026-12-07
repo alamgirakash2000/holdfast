@@ -1,0 +1,14 @@
+# Text files are stored and checked out with LF line ends.
+* text=auto eol=lf
+
+# Binary files
+*.gif binary
+*.jpg binary
+*.png binary
+
+# The shipped results and the frozen record are kept byte for byte: the CSV
+# files have the CRLF line ends of the Python csv module, so the tables that
+# the analysis scripts rebuild are identical to them, and the frozen record
+# matches its SHA256SUMS.txt.
+paper/results/** -text
+paper/experiments/final_comparison/frozen_record/** -text

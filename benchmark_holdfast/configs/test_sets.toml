@@ -1,0 +1,50 @@
+# Test sets of the HoldFast protocol.
+#
+# Every load of a test set is an executed full load: the bags of one stream
+# arrive one by one and the robot moves every placed bag, until the hold is
+# full (8 arriving bags in a row get no slot). The planner sees the bag on the
+# belt end and the next two bags (three visible bags, one for the far-to-near
+# reference planner).
+#
+# holds    holds of the test set
+# seeds    stream seeds (the same seed gives the same bag stream in every hold)
+# split    bag split of the streams: "train" or "test" (the held-out bag kinds,
+#          mesh designs and bag heights)
+# repeats  start-pose perturbation of each repeat: repeat r moves the start
+#          pose of every arriving bag by x, y ~ N(0, 0.5 mm) and yaw ~ N(0, 0.05 deg),
+#          seeded by (r, stream, bag). 0 is one load without perturbation.
+
+[report]
+description = "A320 and 737-800 aft holds, report streams 0 to 19 (final comparison)"
+holds = ["a320_aft", "b737_aft"]
+seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+split = "train"
+repeats = [1, 2]
+
+[a220]
+description = "A220-300 aft hold, streams 1000 to 1029, test bag split (final comparison)"
+holds = ["a220_aft"]
+seeds = [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029]
+split = "test"
+repeats = [1, 2]
+
+[a321]
+description = "A321neo aft hold, streams 2000 to 2029, test bag split (final comparison)"
+holds = ["a321_aft"]
+seeds = [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029]
+split = "test"
+repeats = [1, 2]
+
+[development]
+description = "A320 and 737-800 aft holds, development streams 100 to 109, one load each"
+holds = ["a320_aft", "b737_aft"]
+seeds = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+split = "train"
+repeats = [0]
+
+[smoke]
+description = "A320 aft hold, development stream 100, one load (a quick check that a planner runs)"
+holds = ["a320_aft"]
+seeds = [100]
+split = "train"
+repeats = [0]

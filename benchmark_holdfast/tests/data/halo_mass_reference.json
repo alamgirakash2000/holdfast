@@ -1,0 +1,193 @@
+{
+ "hold": "b737_aft",
+ "seed": 100,
+ "n_bags": 16,
+ "runs": [
+  {
+   "config": {
+    "name": "halo_mass",
+    "K": 2,
+    "L1": true,
+    "settle": false,
+    "lean": "floor",
+    "lam_la": 0.3,
+    "beam": 3,
+    "branch": 2,
+    "depth": 2,
+    "lost": 10.0,
+    "window": 16,
+    "budget": 12,
+    "budget_l1": 48,
+    "fallback": true,
+    "mass_grip": true,
+    "lam_hi": 2.0,
+    "z_ref": 0.5,
+    "spread": 4,
+    "headroom": false
+   },
+   "placed": [
+    {
+     "id": 2,
+     "center": [
+      6.65165,
+      0.6207019744560681,
+      0.2965866419162819
+     ],
+     "face": "side",
+     "lean": true
+    },
+    {
+     "id": 3,
+     "center": [
+      6.6918,
+      -0.3999999999999999,
+      0.1867
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 1,
+     "center": [
+      6.8156,
+      -0.47499999999999987,
+      0.6697500000000001
+     ],
+     "face": "side",
+     "lean": false
+    },
+    {
+     "id": 5,
+     "center": [
+      6.68515,
+      0.10000000000000009,
+      0.17
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 6,
+     "center": [
+      6.50415,
+      0.17500000000000004,
+      0.6951
+     ],
+     "face": "side",
+     "lean": false
+    },
+    {
+     "id": 4,
+     "center": [
+      6.2047,
+      -0.34999999999999987,
+      0.1946
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 0,
+     "center": [
+      5.65825,
+      0.42500000000000004,
+      0.17475
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 9,
+     "center": [
+      6.44225,
+      -0.47499999999999987,
+      0.6918
+     ],
+     "face": "side",
+     "lean": false
+    },
+    {
+     "id": 7,
+     "center": [
+      5.9599,
+      0.10000000000000009,
+      0.2306
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 8,
+     "center": [
+      5.95395,
+      0.5,
+      0.52315
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 12,
+     "center": [
+      5.94145,
+      0.15000000000000013,
+      0.6934
+     ],
+     "face": "side",
+     "lean": false
+    },
+    {
+     "id": 10,
+     "center": [
+      5.6707,
+      -0.34999999999999987,
+      0.12
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 14,
+     "center": [
+      5.91035,
+      0.5249999999999999,
+      0.8821
+     ],
+     "face": "side",
+     "lean": false
+    },
+    {
+     "id": 13,
+     "center": [
+      5.78485,
+      -0.6,
+      0.36599915000000005
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 15,
+     "center": [
+      5.25285,
+      0.4750000000000001,
+      0.5081
+     ],
+     "face": "top",
+     "lean": false
+    },
+    {
+     "id": 11,
+     "center": [
+      5.1118999999999994,
+      -0.34999999999999987,
+      0.2844
+     ],
+     "face": "top",
+     "lean": false
+    }
+   ],
+   "rejected": []
+  }
+ ]
+}

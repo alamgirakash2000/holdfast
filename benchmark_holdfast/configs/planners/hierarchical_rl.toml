@@ -1,0 +1,12 @@
+# Hierarchical manager and worker DQN of Wang et al. 2026, trained on HoldFast, with the exact arm checks.
+# Settings of the paper runs (frozen record name WANG).
+
+name = "hierarchical_rl"
+label = "hierarchical RL"
+kind = "hierarchical_rl"
+frozen_name = "WANG"
+
+[settings]
+K = 2
+model = "assets/checkpoints/hierarchical_rl.pt"
+model_sha256 = "55e63edfd69189500984da1c58861c193d4f99f91931ac66ce00a1970815999a"

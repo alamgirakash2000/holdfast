@@ -1,0 +1,13 @@
+planner,snapshot,mean_planned_fill,chosen
+pct,ckpt_u0001076.pt,0.222337,0
+pct,ckpt_u0001318.pt,0.225886,1
+pct,ckpt_u0001558.pt,0.181719,0
+pct,ckpt_u0001794.pt,0.215377,0
+gopt,ckpt_u0001215.pt,0.262107,0
+gopt,ckpt_u0001447.pt,0.267379,0
+gopt,ckpt_u0001681.pt,0.271878,1
+gopt,ckpt_u0001916.pt,0.261359,0
+hierarchical_rl,ckpt_s00371824.pt,0.296661,1
+hierarchical_rl,ckpt_s00438672.pt,0.280007,0
+hierarchical_rl,ckpt_s00514512.pt,0.293078,0
+hierarchical_rl,ckpt_s00591744.pt,0.287488,0
